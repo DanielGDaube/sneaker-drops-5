@@ -3,10 +3,8 @@ package com.pluralsight.sneakerdrops.controllers;
 import com.pluralsight.sneakerdrops.models.Sneaker;
 import com.pluralsight.sneakerdrops.service.SneakerService;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -43,5 +41,11 @@ public class SneakerController {
         }
 
         return sneaker;
+    }
+
+    @PostMapping
+    public ResponseEntity<Sneaker> create(@RequestBody Sneaker sneaker) {
+        Sneaker saved = sneakerService.create(sneaker);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 }
