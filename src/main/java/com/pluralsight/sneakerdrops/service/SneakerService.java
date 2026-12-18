@@ -43,4 +43,13 @@ public class SneakerService {
 
         return sneakerRepository.save(existing);
     }
+
+    public boolean delete(int id) {
+        if (!sneakerRepository.existsById(id)) {
+            return false;
+        }
+
+        sneakerRepository.deleteById(id);
+        return true;
+    }
 }
